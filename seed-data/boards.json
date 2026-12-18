@@ -1,0 +1,40 @@
+{
+ "/column": {
+  "gated": false,
+  "posts": []
+ },
+ "/notice": {
+  "gated": false,
+  "posts": [
+   {
+    "idx": 516890,
+    "title": "J-Lab Homepage",
+    "author": "J.LAB",
+    "date": "2018-02-17",
+    "bodyText": "숭실대학교 벤처중소기업학과 유재원교수님 연구실입니다.",
+    "attachments": [],
+    "sourceUrl": "https://jlab.imweb.me/notice/?bmode=view&idx=516890&t=board"
+   }
+  ]
+ },
+ "/lab-freeboard": {
+  "gated": true,
+  "posts": []
+ },
+ "/lab-article": {
+  "gated": true,
+  "posts": []
+ },
+ "/study-summary": {
+  "gated": true,
+  "posts": []
+ },
+ "/lab-referenceroom": {
+  "gated": true,
+  "posts": []
+ },
+ "/lab-request": {
+  "gated": true,
+  "posts": []
+ }
+}
