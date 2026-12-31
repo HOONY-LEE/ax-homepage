@@ -257,21 +257,22 @@ export async function saveMemberAction(_: FormState, fd: FormData): Promise<Form
     education: sql.json(dated(fd, "education")),
     interests: sql.json(lines(fd, "interests")),
     papers: sql.json(lines(fd, "papers")),
+    papers_kr: sql.json(lines(fd, "papers_kr")),
     conferences: sql.json(lines(fd, "conferences")),
     awards: sql.json(dated(fd, "awards")),
   };
   if (id) {
     await sql`
       update members set ${sql(v)}, career = ${j.career}, education = ${j.education}, interests = ${j.interests},
-        papers = ${j.papers}, conferences = ${j.conferences}, awards = ${j.awards}
+        papers = ${j.papers}, papers_kr = ${j.papers_kr}, conferences = ${j.conferences}, awards = ${j.awards}
       where id = ${id}`;
   } else {
     await sql`
       insert into members (slug, kind, name_ko, name_en, position, division, summary, email, photo_url, sort,
-        career, education, interests, papers, conferences, awards)
+        career, education, interests, papers, papers_kr, conferences, awards)
       values (${v.slug}, 'researcher', ${v.name_ko}, ${v.name_en}, ${v.position}, ${v.division}, ${v.summary},
         ${v.email}, ${v.photo_url}, ${v.sort}, ${j.career}, ${j.education}, ${j.interests}, ${j.papers},
-        ${j.conferences}, ${j.awards})`;
+        ${j.papers_kr}, ${j.conferences}, ${j.awards})`;
   }
   revalidatePath("/", "layout");
   redirect("/admin/members");

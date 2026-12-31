@@ -39,8 +39,8 @@ function Linkified({ text }: { text: string }) {
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="bg-[#d5d9dd] px-4 py-2.5 text-[15.5px] font-semibold lg:text-[clamp(15.5px,1.1vw,20px)]">{title}</h2>
-      <div className="whitespace-pre-wrap px-2 py-6 text-[15px] font-light leading-[1.8] text-[#333] lg:px-4 lg:py-8 lg:text-[clamp(15px,1.05vw,19px)]">{children}</div>
+      <h2 className="bg-[#d5d9dd] px-4 py-2.5 text-[15.5px] font-semibold lg:text-[clamp(14px,0.86vw,15.5px)]">{title}</h2>
+      <div className="whitespace-pre-wrap px-2 py-6 text-[15px] font-light leading-[1.8] text-[#333] lg:px-4 lg:py-8 lg:text-[clamp(13.5px,0.82vw,15px)]">{children}</div>
     </section>
   );
 }
@@ -79,7 +79,7 @@ export default async function PostPage({ params }: Props) {
 
       <article>
         <header className="border-b border-line border-t-2 border-t-[#333] px-1 py-6 lg:px-3 lg:py-8">
-          <h1 className="text-[20px] font-semibold leading-[1.45] lg:text-[clamp(21px,1.6vw,29px)]">
+          <h1 className="text-[20px] font-semibold leading-[1.45] lg:text-[clamp(19px,1.25vw,22.5px)]">
             {post.category && <span className="mr-2 font-medium text-[#1d8fd6]">{post.category}</span>}
             {post.title}
           </h1>
@@ -108,7 +108,7 @@ export default async function PostPage({ params }: Props) {
               <img key={f.url} src={f.url} alt={f.name} className="mx-auto mb-6 max-w-full rounded-[6px]" />
             ))}
             {post.body && (
-              <div className="whitespace-pre-wrap text-[16px] font-light leading-[1.85] text-[#222] lg:text-[clamp(16px,1.1vw,19.5px)]">
+              <div className="whitespace-pre-wrap text-[16px] font-light leading-[1.85] text-[#222] lg:text-[clamp(14.5px,0.86vw,15px)]">
                 <Linkified text={post.body} />
               </div>
             )}

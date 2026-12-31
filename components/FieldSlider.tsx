@@ -107,8 +107,8 @@ export default function FieldSlider() {
                   i === idx ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
                 }`}
               >
-                <h3 className="text-[clamp(20px,1.95vw,37px)] font-semibold">{f.title}</h3>
-                <ul className="mt-[clamp(8px,0.8vw,16px)] space-y-[0.3em] text-[clamp(15px,1.35vw,26px)] font-light text-body">
+                <h3 className="text-[clamp(20px,1.52vw,29px)] font-semibold">{f.title}</h3>
+                <ul className="mt-[clamp(8px,0.8vw,16px)] space-y-[0.3em] text-[clamp(15px,1.05vw,20.5px)] font-light text-body">
                   {f.items.map((t) => (
                     <li key={t}>• {t}</li>
                   ))}

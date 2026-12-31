@@ -10,7 +10,7 @@ type Dated = { date: string; text: string };
 type M = {
   id: number; slug: string; kind: string; name_ko: string; name_en: string; position: string; division: string;
   summary: string; email: string; photo_url: string; sort: number;
-  career: Dated[]; education: Dated[]; awards: Dated[]; interests: string[]; papers: string[]; conferences: string[];
+  career: Dated[]; education: Dated[]; awards: Dated[]; interests: string[]; papers: string[]; papers_kr?: string[]; conferences: string[];
 };
 
 const dated = (a?: Dated[]) => (a ?? []).map((d) => (d.date ? `${d.date} | ${d.text}` : d.text)).join("\n");
@@ -63,8 +63,9 @@ export default function MemberForm({ member, divisions, positions }: { member?: 
       {ta("career", "경력", dated(m?.career), "한 줄에 한 항목. 날짜가 있으면 「2014. 03. | 내용」 형식으로 입력")}
       {ta("education", "학력", dated(m?.education), "한 줄에 한 항목. 「2019. 02. | 내용」 형식")}
       {ta("interests", "연구관심분야", (m?.interests ?? []).join("\n"), "한 줄에 한 항목", 4)}
-      {ta("papers", "국내외 발표논문", (m?.papers ?? []).join("\n"), "한 줄에 한 편 (최신순)", 6)}
-      {ta("conferences", "국내외 학술대회발표", (m?.conferences ?? []).join("\n"), "한 줄에 한 건 (최신순)", 5)}
+      {ta("papers", "국외 발표논문", (m?.papers ?? []).join("\n"), "한 줄에 한 편 (최신순). 국내 발표논문을 비워 두면 「국내외 발표논문」 한 항목으로 표시됩니다.", 6)}
+      {ta("papers_kr", "국내 발표논문", (m?.papers_kr ?? []).join("\n"), "한 줄에 한 편 (최신순)", 6)}
+      {ta("conferences", "국내외 학술대회발표", (m?.conferences ?? []).join("\n"), "한 줄에 한 건 (최신순). 교수진 페이지에는 표시되지 않습니다.", 5)}
       {ta("awards", "수상 및 포상내역", dated(m?.awards), "한 줄에 한 항목. 「2017. 07. | 내용」 형식")}
       {state?.error && <p className="rounded bg-[#fdf1f0] px-4 py-3 text-[14.5px] text-[#b42318]" role="alert">{state.error}</p>}
       <div className="flex justify-center gap-2 border-t border-line pt-7">

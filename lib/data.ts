@@ -16,7 +16,10 @@ export type Member = {
   career: Dated[];
   education: Dated[];
   interests: string[];
+  /** 국외 발표논문 (국내 목록이 비어 있으면 구분 없는 논문 목록) */
   papers: string[];
+  /** 국내 발표논문 */
+  papers_kr: string[];
   conferences: string[];
   awards: Dated[];
   sort: number;

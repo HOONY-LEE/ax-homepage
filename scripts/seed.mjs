@@ -93,6 +93,15 @@ if (memberCount === 0) {
   console.log(`✓ members ${rows.length}`);
 } else console.log(`- members 건너뜀 (${memberCount}건 존재)`);
 
+// ── 교수 발표논문: 숭실대학교 교수 소개 페이지 기준 국외/국내 목록 (국내 목록이 비어 있을 때만 반영)
+{
+  const pp = read("professor-papers.json");
+  const r = await sql`
+    update members set papers = ${sql.json(pp.papers)}, papers_kr = ${sql.json(pp.papers_kr)}
+    where kind = 'professor' and jsonb_array_length(papers_kr) = 0 returning id`;
+  console.log(r.length ? `✓ 교수 발표논문 국외 ${pp.papers.length} / 국내 ${pp.papers_kr.length}` : "- 교수 발표논문 건너뜀 (이미 등록됨)");
+}
+
 /* 게시글 */
 const [{ n: postCount }] = await sql`select count(*)::int as n from posts`;
 if (postCount === 0) {

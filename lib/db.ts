@@ -54,6 +54,8 @@ create table if not exists members (
   sort int not null default 0,
   created_at timestamptz not null default now()
 );
+-- papers: 국외 발표논문(또는 구분 없는 논문 목록), papers_kr: 국내 발표논문
+alter table members add column if not exists papers_kr jsonb not null default '[]';
 create table if not exists posts (
   id serial primary key,
   board text not null,

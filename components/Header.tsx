@@ -109,7 +109,7 @@ export default function Header({ user }: { user: HeaderUser }) {
                         setOpen(true);
                         setHovered(m.label);
                       }}
-                      className={`relative flex h-full items-center justify-center text-[clamp(16px,1.2vw,22px)] transition-colors ${
+                      className={`relative flex h-full items-center justify-center text-[clamp(16px,0.94vw,17px)] transition-colors ${
                         solid && active === m.label ? "font-bold text-navy" : "font-normal"
                       }`}
                     >
@@ -129,7 +129,7 @@ export default function Header({ user }: { user: HeaderUser }) {
                         <li key={s.href}>
                           <Link
                             href={s.href}
-                            className="block py-[clamp(7px,0.6vw,12px)] text-[clamp(14px,1vw,18px)] text-[#333] hover:font-semibold hover:text-navy"
+                            className="block py-[clamp(7px,0.6vw,12px)] text-[clamp(14px,0.78vw,14px)] text-[#333] hover:font-semibold hover:text-navy"
                           >
                             {s.label}
                           </Link>
@@ -165,7 +165,7 @@ export default function Header({ user }: { user: HeaderUser }) {
                 ) : (
                   <Link
                     href="/login"
-                    className={`rounded px-[clamp(16px,1.3vw,26px)] py-[clamp(7px,0.5vw,10px)] text-[clamp(13px,0.9vw,16px)] transition-colors ${
+                    className={`rounded px-[clamp(16px,1.3vw,26px)] py-[clamp(7px,0.5vw,10px)] text-[clamp(13px,0.7vw,13px)] transition-colors ${
                       solid
                         ? "border border-[#cfd6de] text-[#333] hover:border-navy hover:text-navy"
                         : "bg-white/25 text-white backdrop-blur-sm hover:bg-white/35"

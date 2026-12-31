@@ -28,7 +28,7 @@ export default function InquiryPage() {
       <div className="page-head">
         <p className="eyebrow">Contact</p>
         <h1 className="sec-title mt-1">문의하기</h1>
-        <p className="mt-3 text-[15.5px] font-light text-body lg:text-[clamp(15.5px,1.15vw,21px)]">연구 협력, 컨설팅, 교육 등 궁금하신 내용을 남겨 주시면 확인 후 연락드리겠습니다.</p>
+        <p className="mt-3 text-[15.5px] font-light text-body lg:text-[clamp(14px,0.9vw,16.5px)]">연구 협력, 컨설팅, 교육 등 궁금하신 내용을 남겨 주시면 확인 후 연락드리겠습니다.</p>
       </div>
       <div className="mx-auto max-w-[920px]">
         <InquiryForm terms={<Terms />} />

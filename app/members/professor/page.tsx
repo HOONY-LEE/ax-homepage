@@ -13,8 +13,6 @@ export default async function ProfessorPage() {
     <ProfileView
       member={prof}
       eyebrow="Professor"
-      limit={3}
-      showAll
       adminHref={isAdmin(user) ? `/admin/members/${prof.id}` : undefined}
     />
   );

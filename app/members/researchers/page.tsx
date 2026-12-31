@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import TabScroller from "@/components/TabScroller";
 import { getUser, isAdmin } from "@/lib/auth";
 import { DIVISIONS } from "@/lib/boards";
 import { getResearchers } from "@/lib/data";
@@ -25,7 +26,7 @@ export default async function ResearchersPage({ searchParams }: Props) {
         <h1 className="sec-title mt-1">연구진</h1>
       </div>
 
-      <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+      <TabScroller className="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
         <ul className="flex min-w-max border-b border-[#bcbcbc] md:min-w-0" role="tablist">
           {tabs.map((t) => {
             const on = t.value === active;
@@ -36,7 +37,7 @@ export default async function ResearchersPage({ searchParams }: Props) {
                   aria-selected={on}
                   href={t.value ? `/members/researchers?division=${encodeURIComponent(t.value)}` : "/members/researchers"}
                   scroll={false}
-                  className={`relative block whitespace-nowrap px-4 py-3.5 text-center text-[16px] md:px-1 lg:py-[clamp(14px,1.35vw,26px)] lg:text-[clamp(16px,1.5vw,29px)] ${
+                  className={`relative block whitespace-nowrap px-4 py-3.5 text-center text-[16px] md:px-1 lg:py-[clamp(14px,1.35vw,26px)] lg:text-[clamp(14.5px,1.17vw,22.5px)] ${
                     on ? "font-medium text-black" : "font-light text-[#939393] hover:text-[#555]"
                   }`}
                 >
@@ -47,7 +48,7 @@ export default async function ResearchersPage({ searchParams }: Props) {
             );
           })}
         </ul>
-      </div>
+      </TabScroller>
 
       {admin && (
         <div className="mt-5 flex justify-end gap-2">
@@ -89,12 +90,12 @@ export default async function ResearchersPage({ searchParams }: Props) {
                 <div className="flex min-w-0 flex-1 flex-col justify-center px-4 py-4 lg:px-[8.8%] lg:py-[clamp(16px,1.6vw,30px)]">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[20px] font-semibold leading-[1.2] lg:text-[clamp(20px,2.15vw,41px)]">{m.name_ko}</p>
-                      {m.name_en && <p className="mt-0.5 text-[14px] font-medium text-navy lg:text-[clamp(14px,1.4vw,27px)]">{m.name_en}</p>}
+                      <p className="text-[20px] font-semibold leading-[1.2] lg:text-[clamp(18px,1.68vw,32px)]">{m.name_ko}</p>
+                      {m.name_en && <p className="mt-0.5 text-[14px] font-medium text-navy lg:text-[clamp(13px,1.09vw,21px)]">{m.name_en}</p>}
                     </div>
                     {m.position && (
                       <span
-                        className={`mt-0.5 shrink-0 rounded-[4px] px-2 py-1 text-[12.5px] font-medium lg:px-[clamp(8px,1vw,20px)] lg:py-[clamp(3px,0.3vw,6px)] lg:text-[clamp(12.5px,1.25vw,24px)] ${
+                        className={`mt-0.5 shrink-0 rounded-[4px] px-2 py-1 text-[12.5px] font-medium lg:px-[clamp(8px,1vw,20px)] lg:py-[clamp(3px,0.3vw,6px)] lg:text-[clamp(12.5px,0.98vw,18.5px)] ${
                           greenBadge(m.position) ? "bg-[#ceefd6] text-[#006d00]" : "bg-sky text-navy"
                         }`}
                       >
@@ -102,7 +103,7 @@ export default async function ResearchersPage({ searchParams }: Props) {
                       </span>
                     )}
                   </div>
-                  <div className="mt-2.5 text-[13.5px] font-light leading-[1.5] text-body lg:mt-[clamp(10px,1.3vw,25px)] lg:text-[clamp(13.5px,1.4vw,27px)]">
+                  <div className="mt-2.5 text-[13.5px] font-light leading-[1.5] text-body lg:mt-[clamp(10px,1.3vw,25px)] lg:text-[clamp(13px,1.09vw,21px)]">
                     {m.summary && <p>{m.summary}</p>}
                     {m.email && <p className="break-all">{m.email}</p>}
                   </div>

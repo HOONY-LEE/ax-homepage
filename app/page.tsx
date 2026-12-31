@@ -11,9 +11,9 @@ const ACTIVITIES = [
 function SideCircle({ title, sub }: { title: React.ReactNode; sub: string }) {
   return (
     <div className="flex aspect-square w-[min(62vw,230px)] shrink-0 flex-col items-center justify-center rounded-full bg-[#14365b] px-5 text-center text-white lg:w-[clamp(220px,18.8vw,360px)] lg:px-[1.7vw]">
-      <p className="text-[19px] font-semibold leading-[1.35] lg:text-[clamp(19px,1.72vw,33px)]">{title}</p>
-      <span className="my-[0.75em] block h-px w-full bg-white/45 text-[18px] lg:text-[clamp(18px,1.3vw,25px)]" />
-      <p className="text-[14px] font-light text-white/90 lg:text-[clamp(14px,1.25vw,24px)]">{sub}</p>
+      <p className="text-[19px] font-semibold leading-[1.35] lg:text-[clamp(17px,1.34vw,25.5px)]">{title}</p>
+      <span className="my-[0.75em] block h-px w-full bg-white/45 text-[18px] lg:text-[clamp(16px,1.01vw,19.5px)]" />
+      <p className="text-[14px] font-light text-white/90 lg:text-[clamp(13px,0.98vw,18.5px)]">{sub}</p>
     </div>
   );
 }
@@ -38,23 +38,23 @@ export default function Home() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-center"
+          className="object-cover object-[76%_center] lg:object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/5 lg:from-black/25 lg:via-transparent lg:to-transparent" />
         <div className="wrap relative" style={{ paddingTop: "calc(var(--header-h) * 0.7)" }}>
           <div className="fade-up text-white lg:pl-[3.3%]">
-            <h1 className="text-[clamp(24px,6.6vw,30px)] lg:text-[clamp(30px,3.55vw,68px)] font-extralight leading-[1.28] tracking-[-0.03em]">
+            <h1 className="text-[clamp(24px,6.6vw,30px)] lg:text-[clamp(27px,2.77vw,53px)] font-extralight leading-[1.28] tracking-[-0.03em]">
               기업과 지역 사회의
               <br />
               <strong className="font-bold">지속가능한 성장</strong>을 연구합니다.
             </h1>
-            <p className="mt-[clamp(14px,1.1vw,22px)] text-[clamp(15px,1.5vw,29px)] font-normal leading-[1.5]">
+            <p className="mt-[clamp(14px,1.1vw,22px)] text-[clamp(15px,1.17vw,22.5px)] font-normal leading-[1.5]">
               대학의 연구 역량과 현장의 실무적 요구를 연결하여
               <br className="hidden sm:block" /> 지역사회와 기업이 공생할 수 있는 실질적 솔루션을 도출합니다.
             </p>
             <Link
               href="/about"
-              className="mt-[clamp(22px,1.9vw,36px)] inline-flex h-[clamp(40px,2.4vw,46px)] items-center rounded-[4px] bg-navy px-[clamp(20px,1.5vw,30px)] text-[clamp(14px,0.95vw,18px)] font-medium text-white transition-colors hover:bg-[#0a4690]"
+              className="mt-[clamp(22px,1.9vw,36px)] inline-flex h-[clamp(40px,2.4vw,46px)] items-center rounded-[4px] bg-navy px-[clamp(20px,1.5vw,30px)] text-[clamp(14px,0.74vw,14px)] font-medium text-white transition-colors hover:bg-[#0a4690]"
             >
               자세히 보기
             </Link>
@@ -94,9 +94,9 @@ export default function Home() {
                   {/* 텍스트 가독성을 위한 흰색 그라데이션 */}
                   <div className="absolute inset-0 bg-gradient-to-b from-white via-white/85 via-35% to-white/0 to-70%" />
                   <div className="relative p-[7%] md:p-[12%]">
-                    <p className="text-[15px] font-light text-body md:text-[clamp(14px,1.4vw,27px)]">{a.en}</p>
-                    <p className="text-[24px] font-semibold leading-[1.25] md:text-[clamp(22px,2.05vw,39px)]">{a.ko}</p>
-                    <span className="mt-[clamp(12px,1.3vw,26px)] inline-flex h-[clamp(34px,2.5vw,48px)] items-center rounded-[4px] bg-sky px-[clamp(14px,1.25vw,24px)] text-[clamp(13.5px,1.15vw,22px)] font-medium text-navy transition-colors group-hover:bg-navy group-hover:text-white">
+                    <p className="text-[15px] font-light text-body md:text-[clamp(14px,1.09vw,21px)]">{a.en}</p>
+                    <p className="text-[24px] font-semibold leading-[1.25] md:text-[clamp(22px,1.6vw,30.5px)]">{a.ko}</p>
+                    <span className="mt-[clamp(12px,1.3vw,26px)] inline-flex h-[clamp(34px,2.5vw,48px)] items-center rounded-[4px] bg-sky px-[clamp(14px,1.25vw,24px)] text-[clamp(13.5px,0.9vw,17px)] font-medium text-navy transition-colors group-hover:bg-navy group-hover:text-white">
                       전체보기
                     </span>
                   </div>
@@ -129,7 +129,7 @@ export default function Home() {
             <div className="flex aspect-square w-[min(80vw,300px)] shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-green bg-white px-6 text-center shadow-[0_0_0_6px_rgba(33,181,33,0.12)] lg:px-[1.8vw] lg:w-[clamp(290px,24.7vw,474px)]">
               <Image src="/img/logo-color.png" alt="지속가능연구소 AX경영전략연구소" width={1626} height={344} className="w-[78%]" />
               <span className="my-[clamp(14px,1.4vw,28px)] block h-px w-full bg-line" />
-              <p className="text-[14.5px] font-light leading-[1.5] text-body lg:text-[clamp(14.5px,1.3vw,25px)]">
+              <p className="text-[14.5px] font-light leading-[1.5] text-body lg:text-[clamp(13px,1.01vw,19.5px)]">
                 ESG를 생존 전략으로 전환하여
                 <br />
                 지역 사회와 기업의 공생을 위한
@@ -188,14 +188,14 @@ export default function Home() {
             <Image src="/img/cta-bg.jpg" alt="" fill sizes="(min-width:1280px) 80vw, 100vw" className="object-cover object-[50%_12%]" />
             <div className="absolute inset-0 bg-[linear-gradient(100deg,#0a2344_0%,rgba(10,35,68,0.92)_28%,rgba(13,62,74,0.72)_58%,rgba(18,92,66,0.78)_100%)]" />
             <div className="relative flex flex-col gap-6 px-6 py-9 text-white md:flex-row md:items-center md:justify-between md:px-[5.3%] md:py-[clamp(36px,3.7vw,72px)]">
-              <p className="text-[clamp(19px,2.02vw,39px)] font-extralight leading-[1.42]">
+              <p className="text-[clamp(19px,1.58vw,30.5px)] font-extralight leading-[1.42]">
                 현장의 실핏줄인 소상공인에게는
                 <br />
                 이론이 아닌 <strong className="font-bold">생존을 위한 지속가능성 솔루션</strong>이 필요합니다.
               </p>
               <Link
                 href="/contact/inquiry"
-                className="inline-flex h-[clamp(46px,3.5vw,68px)] w-full shrink-0 items-center justify-center rounded-[4px] border border-white/25 bg-white/20 px-[clamp(28px,3.1vw,60px)] text-[clamp(15px,1.2vw,23px)] font-medium backdrop-blur-sm transition-colors hover:bg-white hover:text-navy md:w-auto"
+                className="inline-flex h-[clamp(46px,3.5vw,68px)] w-full shrink-0 items-center justify-center rounded-[4px] border border-white/25 bg-white/20 px-[clamp(28px,3.1vw,60px)] text-[clamp(15px,0.94vw,18px)] font-medium backdrop-blur-sm transition-colors hover:bg-white hover:text-navy md:w-auto"
               >
                 문의하기
               </Link>

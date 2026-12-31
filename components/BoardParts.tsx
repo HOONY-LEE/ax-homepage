@@ -23,7 +23,7 @@ export function BoardHead({ board }: { board: Board }) {
                   <Link
                     href={boardPath(b)}
                     aria-current={on ? "page" : undefined}
-                    className={`relative block whitespace-nowrap px-4 py-3.5 text-center text-[16px] md:px-1 lg:text-[clamp(16px,1.25vw,22px)] ${
+                    className={`relative block whitespace-nowrap px-4 py-3.5 text-center text-[16px] md:px-1 lg:text-[clamp(14.5px,0.98vw,17px)] ${
                       on ? "font-semibold text-black" : "font-light text-[#939393] hover:text-[#555]"
                     }`}
                   >
@@ -141,8 +141,8 @@ export function JournalList({ board, posts }: { board: Board; posts: Post[] }) {
       {posts.map((p) => (
         <li key={p.id} className="border-b border-line">
           <Link href={`${boardPath(board)}/${p.id}`} className="group flex flex-col gap-1 px-1 py-5 md:flex-row md:gap-3 lg:px-3 lg:py-[clamp(20px,1.6vw,30px)]">
-            {p.category && <span className="shrink-0 text-[14px] font-medium text-[#1d8fd6] lg:text-[clamp(14px,1.05vw,19px)]">{p.category}</span>}
-            <span className="text-[15.5px] leading-[1.5] text-[#222] group-hover:text-navy group-hover:underline lg:text-[clamp(15.5px,1.1vw,20px)]">{p.title}</span>
+            {p.category && <span className="shrink-0 text-[14px] font-medium text-[#1d8fd6] lg:text-[clamp(13px,0.82vw,15px)]">{p.category}</span>}
+            <span className="text-[15.5px] leading-[1.5] text-[#222] group-hover:text-navy group-hover:underline lg:text-[clamp(14px,0.86vw,15.5px)]">{p.title}</span>
           </Link>
         </li>
       ))}
@@ -159,14 +159,14 @@ export function GroupedList({ board, posts, user }: { board: Board; posts: Post[
         const items = posts.filter((p) => p.category === cat);
         return (
           <section key={cat}>
-            <h2 className="bg-[#d5d9dd] px-4 py-2.5 text-[16px] font-semibold lg:text-[clamp(16px,1.15vw,21px)]">{cat}</h2>
+            <h2 className="bg-[#d5d9dd] px-4 py-2.5 text-[16px] font-semibold lg:text-[clamp(14.5px,0.9vw,16.5px)]">{cat}</h2>
             {items.length === 0 ? (
               <p className="border-b border-line px-4 py-8 text-center text-[15px] font-light text-[#8a8f96]">등록된 내용이 없습니다.</p>
             ) : (
               <ul>
                 {items.map((p) => (
                   <li key={p.id} className="flex items-start gap-3 border-b border-line px-2 py-3.5 lg:px-4">
-                    <p className="min-w-0 flex-1 text-[14.5px] font-light leading-[1.6] text-[#333] lg:text-[clamp(14.5px,1.02vw,18.5px)]">{p.title}</p>
+                    <p className="min-w-0 flex-1 text-[14.5px] font-light leading-[1.6] text-[#333] lg:text-[clamp(13px,0.8vw,14.5px)]">{p.title}</p>
                     {canEdit(p) && (
                       <span className="flex shrink-0 gap-1.5">
                         <Link href={`${boardPath(board)}/${p.id}/edit`} className="btn btn-line btn-sm !h-7 !px-2.5 !text-[12.5px]">수정</Link>
@@ -191,7 +191,7 @@ export function GroupedList({ board, posts, user }: { board: Board; posts: Post[
 export function TableList({ board, posts, total, page }: { board: Board; posts: Post[]; total: number; page: number }) {
   return (
     <div>
-      <div className="hidden border-b border-t-2 border-b-line border-t-[#333] py-4 text-center text-[15px] font-semibold md:grid md:grid-cols-[80px_1fr_70px_150px_110px] lg:text-[clamp(15px,1.02vw,18px)]">
+      <div className="hidden border-b border-t-2 border-b-line border-t-[#333] py-4 text-center text-[15px] font-semibold md:grid md:grid-cols-[80px_1fr_70px_150px_110px] lg:text-[clamp(13.5px,0.8vw,14px)]">
         <span>번호</span>
         <span>제목</span>
         <span>첨부</span>
@@ -206,7 +206,7 @@ export function TableList({ board, posts, total, page }: { board: Board; posts: 
               className="group block px-1 py-4 md:grid md:grid-cols-[80px_1fr_70px_150px_110px] md:items-center md:px-0 md:py-[clamp(16px,1.35vw,26px)] md:text-center"
             >
               <span className="hidden text-[15px] text-[#555] md:block">{total - (page - 1) * board.perPage - i}</span>
-              <span className="block text-[16px] leading-[1.5] text-[#222] group-hover:text-navy group-hover:underline md:px-4 md:text-left lg:text-[clamp(15.5px,1.08vw,19.5px)]">
+              <span className="block text-[16px] leading-[1.5] text-[#222] group-hover:text-navy group-hover:underline md:px-4 md:text-left lg:text-[clamp(14px,0.84vw,15px)]">
                 {p.title}
                 {!!p.comment_count && <span className="ml-1.5 text-[13.5px] font-semibold text-navy">[{p.comment_count}]</span>}
                 {p.attachments.length > 0 && <span className="ml-1.5 md:hidden"><Clip /></span>}
@@ -241,8 +241,8 @@ export function GalleryList({ board, posts }: { board: Board; posts: Post[] }) {
                 />
               )}
             </div>
-            <p className="mt-3 line-clamp-2 text-[15px] leading-[1.45] text-[#222] group-hover:text-navy lg:text-[clamp(15px,1.05vw,19px)]">{p.title}</p>
-            <p className="mt-1 text-[13.5px] font-light text-[#999] lg:text-[clamp(13.5px,0.9vw,16px)]">{fmtDate(p.created_at)}</p>
+            <p className="mt-3 line-clamp-2 text-[15px] leading-[1.45] text-[#222] group-hover:text-navy lg:text-[clamp(13.5px,0.82vw,15px)]">{p.title}</p>
+            <p className="mt-1 text-[13.5px] font-light text-[#999] lg:text-[clamp(13px,0.7vw,13px)]">{fmtDate(p.created_at)}</p>
           </Link>
         </li>
       ))}
@@ -274,9 +274,9 @@ export function ThumbList({ board, posts }: { board: Board; posts: Post[] }) {
               )}
             </div>
             <div className="flex min-w-0 flex-1 flex-col justify-center">
-              <p className="line-clamp-2 text-[16.5px] font-medium leading-[1.4] text-[#111] group-hover:text-navy lg:text-[clamp(17px,1.35vw,25px)]">{p.title}</p>
-              <p className="mt-2 line-clamp-2 text-[14px] font-light leading-[1.6] text-[#666] lg:mt-3 lg:text-[clamp(14px,1.02vw,18.5px)]">{p.body.slice(0, 240)}</p>
-              <p className="mt-2 text-[13px] font-light text-[#999] lg:mt-4 lg:text-[clamp(13px,0.9vw,16px)]">
+              <p className="line-clamp-2 text-[16.5px] font-medium leading-[1.4] text-[#111] group-hover:text-navy lg:text-[clamp(15.5px,1.05vw,19.5px)]">{p.title}</p>
+              <p className="mt-2 line-clamp-2 text-[14px] font-light leading-[1.6] text-[#666] lg:mt-3 lg:text-[clamp(13px,0.8vw,14.5px)]">{p.body.slice(0, 240)}</p>
+              <p className="mt-2 text-[13px] font-light text-[#999] lg:mt-4 lg:text-[clamp(13px,0.7vw,13px)]">
                 {fmtDate(p.created_at)} <span className="mx-1.5">·</span> 조회 {p.views}
               </p>
             </div>

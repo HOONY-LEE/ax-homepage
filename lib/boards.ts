@@ -62,13 +62,8 @@ export function getBoardByKey(key: string) {
 }
 export const boardPath = (b: Board) => `/${b.section}/${b.key}`;
 
-export const DIVISIONS = [
-  "지속가능경영 분과",
-  "지역소멸 분과",
-  "ESG 분과",
-  "DX · AX 분과",
-  "소상공인 분과",
-];
+/** 분과 순서: 연구소 소개 탭 · 연구진 탭 공통 */
+export const DIVISIONS = ["DX · AX 분과", "지속가능경영 분과", "소상공인 분과", "ESG 분과", "지역소멸 분과"];
 
 export const POSITIONS = ["수석연구원", "책임연구원", "선임연구원", "주임연구원", "연구원"];
 

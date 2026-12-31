@@ -14,7 +14,7 @@ export default function Footer() {
             className="h-[42px] w-auto self-start lg:h-[clamp(48px,4.4vw,84px)] lg:self-auto"
           />
           <div className="lg:ml-[clamp(20px,2.1vw,40px)] lg:border-l lg:border-[#939393] lg:pl-[clamp(20px,2.4vw,46px)]">
-            <address className="text-[14px] not-italic leading-[1.7] lg:text-[clamp(13px,1.02vw,19.5px)]">
+            <address className="text-[14px] not-italic leading-[1.7] lg:text-[clamp(13px,0.8vw,15px)]">
               <p>{SITE.address}</p>
               <p>
                 <a href={`tel:${SITE.tel}`} className="hover:underline">
@@ -29,7 +29,7 @@ export default function Footer() {
                 ({SITE.contactName})
               </p>
             </address>
-            <p className="mt-2 text-[13px] text-[#b2b2b2] lg:text-[clamp(12px,0.95vw,18px)]">
+            <p className="mt-2 text-[13px] text-[#b2b2b2] lg:text-[clamp(12px,0.74vw,14px)]">
               ⓒ AX Management Strategy Institute. All Rights Reserved.
             </p>
           </div>
