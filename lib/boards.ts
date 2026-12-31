@@ -108,7 +108,7 @@ export const NAV = [
 export const SITE = {
   name: "AX경영전략연구소",
   sub: "지속가능연구소",
-  address: "서울 동작구 상도로 369 숭실대학교 숭덕경상관 523호",
+  address: "서울 동작구 상도로 369 숭실대학교 숭덕경상관 518호",
   tel: "02-828-7028",
   email: "yjw1774@ssu.ac.kr",
   contactName: "유재원 교수",
